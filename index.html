@@ -332,13 +332,6 @@ if(!quiz)return;
 quiz.previousElementSibling.querySelector('.eyebrow').textContent='05 / The uncomfortable conclusion';
 quiz.querySelector('.eyebrow').textContent='06 / The geopolitical challenge';
 quiz.querySelector('.section-intro').textContent='Εννέα ερωτήσεις για στρατηγική, διεθνείς θεσμούς, έννοιες ισχύος και δίκτυα. Απάντησε χωρίς να βιάζεσαι. Κάθε σωστή απάντηση προσθέτει έναν βαθμό.';
-const link=(u,t)=>`<a href="${u}" target="_blank" rel="noopener">${t}</a>`;
-quiz.querySelector(':scope>.source').innerHTML='Ενδεικτικές πηγές: '+[
- link('https://www.kcl.ac.uk/news/comment-how-taiwan-came-to-dominate-the-global-chip-industry',"King\u2019s College London: μικροτσίπ"),
- link('https://www.aljazeera.com/economy/2026/3/25/iran-says-non-hostile-ships-can-pass-safely-through-strait-of-hormuz','Al Jazeera: Ορμούζ'),
- link('https://www.act.nato.int/activities/deterrence/','ΝΑΤΟ: αποτροπή'),
- link('https://www.lawfaremedia.org/article/introducing-new-paper-weaponized-interdependence','Lawfare: δίκτυα και ισχύς')
-].join(' · ');
 const Q=[
 ['Τι περιγράφει η «παγίδα του Θουκυδίδη»;',['Την κατάρρευση μιας δύναμης λόγω υπερβολικών στρατιωτικών δαπανών','Τον κίνδυνο πολέμου όταν μια ανερχόμενη δύναμη απειλεί την κυρίαρχη','Την εγκατάλειψη ενός μικρού κράτους από τους συμμάχους του σε κρίση','Τη διάλυση μιας συμμαχίας όταν εκλείψει ο κοινός της αντίπαλος'],1,'Τον όρο διέδωσε ο Graham Allison, κυρίως για τις σχέσεις ΗΠΑ\u2013Κίνας. Είναι αναλυτικό σχήμα, όχι νόμος της ιστορίας.'],
 ['Πού παράγεται η μεγάλη πλειονότητα των πιο προηγμένων μικροτσίπ στον κόσμο;',['Στις ΗΠΑ','Στην Κίνα','Στην Ταϊβάν','Στη Νότια Κορέα'],2,'Η ταϊβανέζικη TSMC παράγει πάνω από το 90% των πιο προηγμένων. Γι\u2019 αυτό η ασφάλεια του νησιού αφορά όλη την παγκόσμια οικονομία.'],
@@ -394,12 +387,43 @@ function finish(){
 }
 $('quizNext').onclick=()=>{if(i<N-1){i++;render();$('quizApp').scrollIntoView({behavior:'smooth',block:'start'})}else finish()};
 $('restartQuiz').onclick=()=>{i=0;score=0;const ns=$('nextSection');if(ns)ns.style.display='none';render()};
+function makeShareCard(){
+ const c=document.createElement('canvas');c.width=1080;c.height=1350;
+ const g=c.getContext('2d'),bg=g.createLinearGradient(0,0,1080,1350);
+ bg.addColorStop(0,'#183b55');bg.addColorStop(1,'#071522');
+ g.fillStyle=bg;g.fillRect(0,0,1080,1350);
+ g.strokeStyle='#d8b36a';g.lineWidth=3;g.strokeRect(45,45,990,1260);
+ g.textAlign='center';g.fillStyle='#f2f5f7';
+ g.font='bold 46px sans-serif';g.fillText('iEPIKAIRA',540,160);
+ g.fillStyle='#d8b36a';g.font='32px sans-serif';g.fillText('GEOPOLITICAL CHALLENGE',540,230);
+ g.font='36px sans-serif';g.fillText('YOUR GEOPOLITICAL IQ',540,390);
+ g.fillStyle='#fff';g.font='bold 210px sans-serif';g.fillText(score+'/'+N,540,650);
+ g.font='bold 43px sans-serif';g.fillText($('quizLevel').textContent,540,770,900);
+ g.strokeStyle='rgba(220,235,245,.3)';g.beginPath();g.moveTo(130,850);g.lineTo(950,850);g.stroke();
+ g.font='40px sans-serif';g.fillText('Δες και εσύ το Γεωπολιτικό σου IQ',540,940);
+ // Keep the full URL in the share payload, not in the image.
+ g.fillStyle='#d8b36a';g.font='28px sans-serif';g.fillText('i-epikaira.blogspot.com',540,1190);
+ return new Promise((resolve,reject)=>c.toBlob(blob=>blob?resolve(blob):reject(new Error('Card export failed')),'image/png'));
+}
 const doShare=async()=>{
- const url=pageUrl(),text=`YOUR GEOPOLITICAL IQ: ${score}/${N}, ${$('quizLevel').textContent}. Δες και εσύ το Γεωπολιτικό σου IQ: ${url}`;
+ const status=$('shareStatusEnd');
+ if($('quizFinal').style.display==='none'){status.textContent='Ολοκλήρωσε πρώτα το κουίζ για να δημιουργηθεί η κάρτα σου.';return;}
+ const url=pageUrl(),text=`YOUR GEOPOLITICAL IQ: ${score}/${N}, ${$('quizLevel').textContent}. Δες και εσύ το Γεωπολιτικό σου IQ:`;
+ const button=$('shareQuizEnd');
+ button.disabled=true;status.textContent='';
  try{
-  if(navigator.share)await navigator.share({title:'Το δικό μου Geopolitical IQ στο iEpikaira',text,url});
-  else{await navigator.clipboard.writeText(text);$('shareStatusEnd').textContent='Το αποτέλεσμα και ο σύνδεσμος αντιγράφηκαν.'}
- }catch(e){if(e.name!=='AbortError')$('shareStatusEnd').textContent='Αντέγραψε τον σύνδεσμο από την κάρτα.'}
+  const blob=await makeShareCard();
+  const file=new File([blob],'iEpikaira-geopolitical-IQ.png',{type:'image/png'});
+  if(navigator.share&&navigator.canShare?.({files:[file]})){
+   try{await navigator.share({title:'Το Geopolitical IQ μου',text,url,files:[file]});return;}
+   catch(e){if(e.name==='AbortError')return;}
+  }
+  const objectURL=URL.createObjectURL(blob),a=document.createElement('a');
+  a.href=objectURL;a.download=file.name;document.body.appendChild(a);a.click();a.remove();
+  setTimeout(()=>URL.revokeObjectURL(objectURL),60000);
+  status.textContent='Η κάρτα είναι έτοιμη. Μπορείς να την κοινοποιήσεις ως εικόνα από τη συσκευή σου. Σύνδεσμος: '+url;
+ }catch(e){status.textContent='Δεν ήταν δυνατή η δημιουργία της κάρτας. Δοκίμασε ξανά.';}
+ finally{button.disabled=false;}
 };
 $('shareQuizEnd').onclick=doShare;
 const ns=$('nextSection');if(ns)ns.onclick=()=>{const dayEl=document.getElementById('day');if(dayEl)dayEl.scrollIntoView({behavior:'smooth',block:'start'})};
