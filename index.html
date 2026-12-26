@@ -370,7 +370,7 @@ function answer(j){
  $('quizNext').style.display='block';
  setTimeout(()=>$('quizNext').scrollIntoView({behavior:'smooth',block:'nearest'}),350);
 }
-const pageUrl=()=>document.querySelector('link[rel="canonical"]')?.href||location.href;
+const pageUrl=()=> 'https://i-epikaira.blogspot.com/p/blog-page_26.html';
 function finish(){
  view(true);$('quizMeta').textContent='CHALLENGE COMPLETED';
  const [,level,text]=LEVELS.find(l=>score<=l[0]);
