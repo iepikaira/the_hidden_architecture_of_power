@@ -1,0 +1,505 @@
+<!doctype html>
+<html lang="el">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#07111d">
+<meta name="description" content="THE HIDDEN ARCHITECTURE OF POWER — μια διαδραστική εξερεύνηση της παγκόσμιας ισχύος από το iEpikaira.">
+<title>The Hidden Architecture of Power | iEpikaira</title>
+<style>
+:root{--bg:#06101b;--bg2:#0a1a2a;--panel:#0d2032;--panel2:#10283d;--ink:#f2f5f7;--muted:#a9bac8;--dim:#71879a;--line:rgba(178,205,225,.16);--red:#d84b4b;--red2:#ff6b60;--gold:#d8b36a;--cyan:#76c6d5;--max:1160px;--safe-b:env(safe-area-inset-bottom,0px);--safe-t:env(safe-area-inset-top,0px)}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;background:var(--bg)}
+body{margin:0;background:radial-gradient(ellipse at 50% -10%,#15334a 0,#091827 38%,#050c14 78%);color:var(--ink);font-family:Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif;line-height:1.55;overflow-x:hidden}
+button{font:inherit}
+a{color:inherit}
+#stars{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:0;opacity:.5}
+.noise{position:fixed;inset:0;z-index:1;pointer-events:none;opacity:.035;background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 180 180' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.5'/%3E%3C/svg%3E")}
+main,.topbar,.progress{position:relative;z-index:2}
+.topbar{position:absolute;top:0;left:0;right:0;padding:calc(18px + var(--safe-t)) clamp(18px,4vw,48px) 18px;display:flex;align-items:center;justify-content:space-between;max-width:1500px;margin:auto}
+.brand{font-size:12px;letter-spacing:.22em;font-weight:800;text-transform:uppercase}
+.brand b{color:var(--red2)}
+.edition{font-size:10px;letter-spacing:.18em;color:var(--muted);text-transform:uppercase}
+.progress{position:fixed;top:0;left:0;width:100%;height:2px;background:transparent;z-index:20}
+.progress span{display:block;width:0;height:100%;background:linear-gradient(90deg,var(--red),var(--gold));box-shadow:0 0 12px var(--red)}
+.hero{min-height:100svh;display:grid;place-items:center;position:relative;padding:100px 20px 70px;isolation:isolate;overflow:hidden}
+.hero:before{content:"";position:absolute;width:min(92vw,900px);aspect-ratio:1;border-radius:50%;background:radial-gradient(circle,rgba(44,110,142,.17),rgba(7,18,30,.02) 58%,transparent 70%);z-index:-2}
+.hero-inner{width:min(100%,var(--max));margin:auto;display:grid;grid-template-columns:1fr;gap:14px;text-align:center;align-items:center}
+.kicker{font-size:10px;letter-spacing:.28em;color:var(--gold);font-weight:800;text-transform:uppercase}
+h1{font-size:clamp(39px,8.5vw,100px);line-height:.96;letter-spacing:-.065em;margin:18px auto;max-width:1000px;font-weight:850}
+h1 span{display:block;color:#a8bac9;font-weight:350;letter-spacing:-.045em;font-size:.57em;margin-top:12px}
+.lead{max-width:620px;margin:0 auto;color:#c2d0db;font-size:clamp(15px,2vw,19px);line-height:1.65}
+.orbit-wrap{width:min(75vw,440px);aspect-ratio:1;margin:24px auto 6px;position:relative;display:grid;place-items:center;filter:drop-shadow(0 0 40px rgba(49,151,183,.12))}
+.globe{width:76%;aspect-ratio:1;border-radius:50%;position:relative;overflow:hidden;background:radial-gradient(circle at 34% 30%,#477c91 0,#1b455b 20%,#0c273b 52%,#061421 75%);box-shadow:inset -28px -16px 55px #02070c,inset 8px 8px 30px rgba(155,221,232,.16),0 0 55px rgba(45,133,164,.18)}
+.globe:before{content:"";position:absolute;inset:-12%;border-radius:50%;background:repeating-linear-gradient(90deg,transparent 0 13%,rgba(154,214,224,.13) 13.2% 13.6%,transparent 13.8% 25%),repeating-linear-gradient(0deg,transparent 0 17%,rgba(154,214,224,.09) 17.2% 17.6%,transparent 17.8% 34%);transform:rotate(-18deg);mask-image:radial-gradient(circle,#000 45%,transparent 72%)}
+.globe:after{content:"";position:absolute;inset:0;background:radial-gradient(ellipse at 30% 36%,rgba(173,218,206,.3),transparent 13%),radial-gradient(ellipse at 57% 47%,rgba(182,204,174,.22),transparent 19%),radial-gradient(ellipse at 69% 65%,rgba(173,218,206,.16),transparent 13%),linear-gradient(115deg,transparent 45%,rgba(2,8,14,.62) 80%)}
+.orbit{position:absolute;border:1px solid rgba(123,202,218,.22);border-radius:50%;inset:3%;transform:rotate(-24deg) scaleY(.42);animation:spin 24s linear infinite}
+.orbit.o2{inset:8%;transform:rotate(58deg) scaleY(.48);animation-duration:32s;animation-direction:reverse;border-color:rgba(216,179,106,.22)}
+.orbit.o3{inset:-3%;transform:rotate(8deg) scaleY(.7);border-color:rgba(216,75,75,.22);animation-duration:42s}
+.pulse{position:absolute;width:7px;height:7px;border-radius:50%;background:var(--red2);box-shadow:0 0 18px 5px rgba(255,87,80,.5);top:23%;right:22%}
+@keyframes spin{to{rotate:360deg}}
+.scroll-cue{margin-top:24px;display:flex;justify-content:center;align-items:center;gap:10px;color:var(--dim);font-size:10px;letter-spacing:.2em;text-transform:uppercase}
+.section{width:min(100% - 36px,var(--max));margin:0 auto;padding:92px 0;position:relative}
+.eyebrow{font-size:10px;letter-spacing:.24em;text-transform:uppercase;color:var(--red2);font-weight:800}
+h2{font-size:clamp(30px,5.5vw,62px);letter-spacing:-.05em;line-height:1.02;margin:14px 0 18px}
+h3{margin:0 0 8px;font-size:19px;letter-spacing:-.025em}
+.section-intro{max-width:720px;color:var(--muted);font-size:16px}
+.statement{font-size:clamp(24px,4vw,43px);line-height:1.17;letter-spacing:-.04em;max-width:900px;margin:34px 0}
+.statement em{font-style:normal;color:var(--gold)}
+.rule{height:1px;background:linear-gradient(90deg,var(--red),rgba(170,200,220,.12),transparent);margin:38px 0}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.card{background:linear-gradient(145deg,rgba(17,43,64,.88),rgba(8,23,37,.9));border:1px solid var(--line);border-radius:17px;padding:19px;min-width:0;position:relative;overflow:hidden}
+.card:after{content:"";position:absolute;width:130px;height:130px;border-radius:50%;right:-75px;top:-85px;background:rgba(92,173,194,.08);filter:blur(8px)}
+.card .num{font-size:10px;letter-spacing:.18em;color:var(--gold);font-weight:800}
+.card p{font-size:13px;color:var(--muted);margin:7px 0 0}
+.metric{font-size:clamp(31px,6vw,54px);font-weight:800;letter-spacing:-.06em;line-height:1.05;margin:12px 0 5px}
+.metric small{font-size:13px;color:var(--muted);letter-spacing:0;font-weight:500}
+.source{font-size:10px;color:var(--dim);margin-top:12px}
+.source a{color:#a8c9d4;text-decoration-color:rgba(168,201,212,.4);text-underline-offset:3px}
+.lens-area{margin-top:34px}
+.lens-tabs{display:flex;gap:8px;overflow-x:auto;padding:2px 2px 12px;scrollbar-width:none}
+.lens-tabs::-webkit-scrollbar{display:none}
+.lens-btn{flex:0 0 auto;border:1px solid var(--line);border-radius:99px;background:#0a1b2b;color:var(--muted);padding:11px 15px;font-size:12px;cursor:pointer;transition:.25s}
+.lens-btn[aria-selected="true"]{background:var(--ink);color:#07111d;border-color:var(--ink);font-weight:800}
+.lens-panel{min-height:235px;padding:clamp(20px,4vw,34px);border:1px solid var(--line);border-radius:18px;background:linear-gradient(135deg,rgba(16,43,63,.95),rgba(7,20,33,.98))}
+.lens-panel p{max-width:760px;color:#c0cfda}
+.lens-panel .insight{border-left:2px solid var(--red);padding-left:15px;margin-top:20px;color:#e4d3ad;font-size:14px}
+.split{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:32px}
+.side{padding:24px;border-radius:18px;border:1px solid var(--line);background:rgba(11,28,44,.76)}
+.side.west{border-top:2px solid #6ba8c7}.side.east{border-top:2px solid #d5a35b}
+.side-label{font-size:10px;letter-spacing:.2em;text-transform:uppercase;color:var(--gold);font-weight:800}
+.side ul{padding-left:18px;margin:14px 0 0;color:var(--muted);font-size:13px}
+.side li{padding:4px 0}
+.balance-note{font-size:12px;color:var(--dim);margin-top:14px}
+.quote{font-size:clamp(21px,3.8vw,36px);line-height:1.25;letter-spacing:-.035em;margin:0}
+.quote span{color:var(--gold)}
+.timeline{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:28px}
+.time-card{border-top:1px solid var(--red);padding:15px 12px 10px;background:linear-gradient(180deg,rgba(19,46,66,.65),transparent)}
+.time-card b{font-size:12px;color:var(--gold);letter-spacing:.08em}
+.time-card p{font-size:12px;color:var(--muted);margin:8px 0 0}
+.interactive{background:radial-gradient(ellipse at 50% 0,rgba(26,79,103,.35),transparent 55%),#081725;border:1px solid var(--line);border-radius:22px;padding:clamp(19px,4vw,36px);margin-top:30px}
+.question{font-size:clamp(21px,4vw,32px);line-height:1.15;letter-spacing:-.04em;margin:8px 0 20px}
+.choice-list{display:grid;grid-template-columns:repeat(2,1fr);gap:9px}
+.choice{padding:14px 13px;border:1px solid var(--line);background:#10263a;color:var(--ink);border-radius:12px;text-align:left;cursor:pointer;font-size:13px;transition:.2s}
+.choice:focus-visible,.lens-btn:focus-visible{outline:2px solid var(--gold);outline-offset:3px}
+.choice:hover{border-color:var(--gold);background:#18344b}
+.result{display:none;margin-top:20px;border-left:2px solid var(--gold);padding:4px 0 4px 17px;color:#c8d6df}
+.result.show{display:block;animation:fade .5s ease}
+.result strong{color:var(--gold)}
+@keyframes fade{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+.next-section{margin-top:34px;padding:28px 24px;border-radius:18px;background:linear-gradient(135deg,rgba(26,79,103,.25),rgba(8,23,37,.45));border:1px solid rgba(216,179,106,.3);text-align:center;cursor:pointer;transition:.3s;opacity:0;transform:translateY(20px);animation:fadeUp .6s ease forwards}
+.next-section:hover{border-color:var(--gold);background:linear-gradient(135deg,rgba(26,79,103,.4),rgba(8,23,37,.6))}
+.next-section .eyebrow{margin-bottom:12px}
+.next-section h3{font-size:clamp(20px,3.5vw,28px);margin:8px 0 12px;letter-spacing:-.03em}
+.next-section p{color:var(--muted);font-size:14px;margin:0;max-width:500px;margin-inline:auto}
+.next-section .arrow{display:inline-block;margin-top:16px;font-size:12px;letter-spacing:.2em;color:var(--gold);font-weight:800;text-transform:uppercase}
+@keyframes fadeUp{to{opacity:1;transform:none}}
+.end-share{padding:60px 20px;text-align:center;border-top:1px solid var(--line);background:rgba(3,10,17,.4)}
+.end-share .smallcaps{margin-bottom:16px}
+.end-share .choice{display:inline-block;width:auto;min-width:220px;text-align:center;font-weight:800;margin:8px}
+.end-share .source{margin-top:14px}
+.footer{padding:60px 20px calc(38px + var(--safe-b));text-align:center;border-top:1px solid var(--line);background:rgba(3,10,17,.6)}
+.footer .brand{font-size:13px}
+.footer p{max-width:650px;margin:15px auto;color:var(--dim);font-size:11px}
+.footer a{color:#b4cad7;text-underline-offset:3px}
+.disclaimer{font-size:10px!important;line-height:1.7}
+.smallcaps{font-size:10px;letter-spacing:.16em;text-transform:uppercase;color:var(--dim)}
+@media(min-width:850px){
+.hero-inner{grid-template-columns:1.1fr .9fr;text-align:left;gap:30px}
+.hero-copy{padding-left:2vw}
+h1{margin-left:0;margin-right:0}
+.lead{margin-left:0}
+.orbit-wrap{width:min(38vw,510px);margin:0 auto}
+.scroll-cue{justify-content:flex-start}
+.section{padding:130px 0}
+.grid{grid-template-columns:repeat(4,minmax(0,1fr));gap:15px}
+.card{padding:23px}
+.lens-panel{min-height:260px}
+.interactive{padding:42px}
+}
+@media(max-width:600px){
+.topbar{padding-left:18px;padding-right:18px}
+.edition{font-size:8px}
+.hero{padding-top:90px;padding-bottom:48px;min-height:94svh}
+.hero-inner{gap:4px}
+.orbit-wrap{width:min(82vw,360px);margin:17px auto 0}
+.section{padding:72px 0;width:calc(100% - 34px)}
+.grid{grid-template-columns:1fr 1fr;gap:9px}
+.card{padding:15px 13px;border-radius:14px}
+.card p{font-size:12px}
+.split{gap:9px}
+.side{padding:16px 13px}
+.side ul{font-size:11px;padding-left:15px}
+.timeline{grid-template-columns:1fr;gap:8px}
+.time-card{display:grid;grid-template-columns:75px 1fr;gap:10px;padding:12px}
+.time-card p{margin:0}
+.choice-list{grid-template-columns:1fr}
+.interactive{border-radius:17px}
+.statement{margin:26px 0}
+}
+@media(prefers-reduced-motion:reduce){*,*:before,*:after{scroll-behavior:auto!important;animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}}
+</style>
+</head>
+<body>
+<canvas id="stars" aria-hidden="true"></canvas><div class="noise" aria-hidden="true"></div>
+<div class="progress"><span id="progressBar"></span></div>
+<header class="topbar"><div class="brand">i<b>EPI</b>KAIRA</div><div class="edition">SPECIAL REPORT · 2026</div></header>
+<main>
+<section class="hero">
+ <div class="hero-inner">
+  <div class="hero-copy">
+   <div class="kicker">A journey beneath the surface of power</div>
+   <h1>THE HIDDEN<br>ARCHITECTURE<br>OF POWER<span>Ο κόσμος που δεν βλέπεις.</span></h1>
+   <p class="lead">Η παγκόσμια ισχύς δεν είναι ένας χάρτης με μεγάλες και μικρές χώρες. Είναι ένα αόρατο σύστημα από εξαρτήσεις, δυνατότητες, περιορισμούς και επιλογές.</p>
+   <div class="scroll-cue">ΚΑΝΕ SCROLL ΓΙΑ ΝΑ ΕΙΣΕΛΘΕΙΣ</div>
+  </div>
+  <div class="orbit-wrap" aria-label="Αφηρημένη τρισδιάστατη απεικόνιση της Γης">
+   <div class="orbit o3"></div><div class="orbit o2"></div><div class="orbit"></div><canvas id="globe" aria-hidden="true"></canvas>
+  </div>
+ </div>
+</section>
+<section class="section reveal">
+ <div class="eyebrow">01 / The premise</div>
+ <h2>Η ισχύς δεν είναι αυτό που φαίνεται.</h2>
+ <p class="section-intro">Μια χώρα μπορεί να διαθέτει τεράστιο στρατό αλλά να εξαρτάται από εισαγόμενη ενέργεια. Μπορεί να κυριαρχεί στη βιομηχανία αλλά να χρειάζεται ξένες αγορές. Μπορεί να έχει συμμάχους, χωρίς να ελέγχει τις αποφάσεις τους.</p>
+ <p class="statement">Δεν υπάρχει ένας κυρίαρχος δείκτης ισχύος. Υπάρχει ένα <em>σύστημα αλληλεξαρτήσεων</em> — και κάθε δύναμη έχει τα δικά της πλεονεκτήματα και τρωτά σημεία.</p>
+ <div class="rule"></div>
+ <div class="grid">
+  <article class="card"><div class="num">01 · MILITARY</div><div class="metric">2.887<small> τρισ. δολάρια</small></div><h3>Στρατιωτική δαπάνη</h3><p>Η παγκόσμια στρατιωτική δαπάνη έφθασε σε ιστορικό υψηλό το 2025. Η αύξηση δεν περιορίστηκε σε μία περιοχή.</p><div class="source">SIPRI · Απρίλιος 2026</div></article>
+  <article class="card"><div class="num">02 · TRADE</div><div class="metric">~41<small> τρισ. δολάρια</small></div><h3>Παγκόσμιο εμπόριο</h3><p>Η αξία του παγκόσμιου εμπορίου εκτιμάται ότι θα φθάσει σε νέο ρεκόρ το 2026, με άνιση κατανομή της ανάπτυξης.</p><div class="source">UNCTAD · Δεκέμβριος 2026</div></article>
+  <article class="card"><div class="num">03 · SHIPPING</div><div class="metric">80<small>%+</small></div><h3>Θαλάσσιες οδοί</h3><p>Πάνω από το 80% των αγαθών που διακινούνται διεθνώς μεταφέρονται διά θαλάσσης.</p><div class="source">UNCTAD · Review of Maritime Transport 2026</div></article>
+  <article class="card"><div class="num">04 · TECHNOLOGY</div><div class="metric">+104<small>%</small></div><h3>Εμπόριο AI servers</h3><p>Η αξία του εμπορίου AI servers υπερδιπλασιάστηκε στο δωδεκάμηνο έως τον Σεπτέμβριο 2026.</p><div class="source">UNCTAD · Δεκέμβριος 2026</div></article>
+ </div>
+ <div class="rule"></div>
+ <div class="eyebrow">THE MILITARY PICTURE · 2025</div>
+ <h3 style="font-size:clamp(22px,3vw,32px);margin-top:12px">Η κατανομή των δαπανών αλλάζει — όχι όμως με τον ίδιο τρόπο παντού.</h3>
+ <div class="grid" style="margin-top:18px">
+  <article class="card"><div class="num">UNITED STATES</div><div class="metric">$954<small> δισ.</small></div><p>−7,5% σε πραγματικούς όρους σε σχέση με το 2024. Παραμένει ο μεγαλύτερος στρατιωτικός δαπανητής.</p></article>
+  <article class="card"><div class="num">CHINA</div><div class="metric">$336<small> δισ.</small></div><p>+7,4%. Η εκτίμηση της SIPRI καταγράφει 31 συνεχόμενα έτη αύξησης.</p></article>
+  <article class="card"><div class="num">RUSSIA</div><div class="metric">$190<small> δισ.</small></div><p>+5,9%. Οι στρατιωτικές δαπάνες εκτιμήθηκαν στο 7,5% του ΑΕΠ.</p></article>
+  <article class="card"><div class="num">EUROPE</div><div class="metric">+14<small>%</small></div><p>Άνοδος των συνολικών στρατιωτικών δαπανών της Ευρώπης, στα 864 δισ. δολάρια.</p></article>
+ </div>
+ <p class="balance-note">Τα ποσά είναι εκτιμήσεις δαπανών, όχι μέτρηση πολεμικής αποτελεσματικότητας. Οι συγκρίσεις επηρεάζονται από συναλλαγματικές ισοτιμίες, αγοραστική δύναμη, διαφάνεια προϋπολογισμών και διαφορετικές μεθόδους καταγραφής.</p>
+ <div class="source">Πηγή: SIPRI, Trends in World Military Expenditure 2025, Απρίλιος 2026.</div>
+</section>
+<section class="section reveal">
+ <div class="eyebrow">02 / Five lenses</div>
+ <h2>Πέντε επίπεδα.<br>Ένα σύστημα.</h2>
+ <p class="section-intro">Επίλεξε μια διάσταση για να δεις πώς λειτουργεί — και κυρίως τι δεν μπορεί να εξηγήσει από μόνη της.</p>
+ <div class="lens-area">
+  <div class="lens-tabs" role="tablist" aria-label="Διαστάσεις ισχύος">
+   <button class="lens-btn" role="tab" aria-selected="true" data-lens="military">Στρατιωτική</button>
+   <button class="lens-btn" role="tab" aria-selected="false" data-lens="economy">Οικονομική</button>
+   <button class="lens-btn" role="tab" aria-selected="false" data-lens="energy">Ενεργειακή</button>
+   <button class="lens-btn" role="tab" aria-selected="false" data-lens="technology">Τεχνολογική</button>
+   <button class="lens-btn" role="tab" aria-selected="false" data-lens="diplomacy">Διπλωματική</button>
+  </div>
+  <div class="lens-panel" id="lensPanel" role="tabpanel" aria-live="polite"></div>
+ </div>
+</section>
+<section class="section reveal">
+ <div class="eyebrow">03 / No default heroes</div>
+ <h2>Ίδια κριτήρια.<br>Όλες οι πλευρές.</h2>
+ <p class="section-intro">Η ανάλυση δεν ξεκινά από το ποιος είναι «δικός μας». Ξεκινά από το τι επιδιώκει κάθε δρών, ποια μέσα διαθέτει, ποιο κόστος αναλαμβάνει και ποιες συνέπειες προκαλεί.</p>
+ <div class="split">
+  <article class="side west"><div class="side-label">ΗΠΑ · Ευρώπη · Σύμμαχοι</div><h3>Πλεονεκτήματα και περιορισμοί</h3><ul><li>Βαθύ χρηματοπιστωτικό και θεσμικό αποτύπωμα.</li><li>Εκτεταμένα δίκτυα συμμαχιών και στρατιωτικής παρουσίας.</li><li>Ισχυρές θέσεις σε προηγμένες τεχνολογίες.</li><li>Κόστος υπερδέσμευσης, εσωτερικές πολιτικές διαιρέσεις και εξάρτηση από εταίρους.</li><li>Αντιδράσεις τρίτων απέναντι σε κυρώσεις, παρεμβάσεις ή μονομερείς επιλογές.</li></ul></article>
+  <article class="side east"><div class="side-label">Κίνα · Ρωσία · Άλλοι πόλοι</div><h3>Πλεονεκτήματα και περιορισμοί</h3><ul><li>Βιομηχανική κλίμακα και κεντρικός ρόλος σε επιλεγμένες αλυσίδες εφοδιασμού.</li><li>Στρατηγικοί πόροι, γεωγραφικό βάθος και περιφερειακή επιρροή.</li><li>Ικανότητα να αμφισβητούν υφιστάμενους κανόνες και συσχετισμούς.</li><li>Δημογραφικές, χρηματοπιστωτικές ή τεχνολογικές αδυναμίες — διαφορετικές για κάθε χώρα.</li><li>Κόστος συγκρούσεων, κυρώσεων, δυσπιστίας και εξάρτησης από εξαγωγές.</li></ul></article>
+ </div>
+ <p class="balance-note">Οι δύο στήλες δεν υποδηλώνουν ενιαία στρατόπεδα ούτε ισοδυναμία σε κάθε επιμέρους ζήτημα. Κάθε κράτος εξετάζεται ξεχωριστά, ανά θέμα και με βάση τα διαθέσιμα τεκμήρια.</p>
+ <div class="rule"></div>
+ <p class="quote">Ο κόσμος δεν περνά απλώς από τη μονοπολικότητα στην πολυπολικότητα. Διαμορφώνεται μέσα από <span>διαφορετικά επίπεδα ισχύος</span>, όπου η υπεροχή σε έναν τομέα δεν μεταφράζεται αυτομάτως σε κυριαρχία στους υπόλοιπους.</p>
+ <div class="source">Πλαίσιο ανάλυσης: IAI, "The G20's Make-or-Break Moment", 14.12.2026.</div>
+</section>
+<section class="section reveal">
+ <div class="eyebrow">04 / The fault lines</div>
+ <h2>Εκεί όπου το σύστημα δοκιμάζεται.</h2>
+ <p class="section-intro">Οι κρίσιμες υποδομές αποκαλύπτουν την απόσταση ανάμεσα στην ονομαστική ισχύ και στην πραγματική ανθεκτικότητα.</p>
+ <div class="timeline">
+  <div class="time-card"><b>ΣΤΕΝΟ ΤΟΥ ΟΡΜΟΥΖ</b><p>Η ενεργειακή ασφάλεια εξαρτάται από το Στενό του Ορμούζ, την πολιτική σταθερότητα και τις εναλλακτικές διαδρομές.</p></div>
+  <div class="time-card"><b>ΕΡΥΘΡΑ ΘΑΛΑΣΣΑ</b><p>Η ασφάλεια της ναυσιπλοΐας στην Ερυθρά Θάλασσα επηρεάζει χρόνους μεταφοράς, ασφάλιστρα, κόστος και πρόσβαση σε αγορές.</p></div>
+  <div class="time-card"><b>ΣΤΕΝΟ ΤΗΣ ΤΑΪΒΑΝ</b><p>Η συγκέντρωση κρίσιμης παραγωγής τεχνολογίας γύρω από το Στενό της Ταϊβάν μετατρέπει την περιφερειακή ασφάλεια σε παγκόσμιο οικονομικό ζήτημα.</p></div>
+ </div>
+ <div class="source">Οι αναφορές σε σημεία συμφόρησης περιγράφουν δομικές ευπάθειες, όχι πρόβλεψη σύγκρουσης. UNCTAD 2026 · IEA World Energy Outlook 2026.</div>
+</section>
+<section class="section reveal">
+ <div class="eyebrow">05 / The uncomfortable conclusion</div>
+ <h2>Η ισχύς έχει τίμημα.</h2>
+ <p class="section-intro">Οι μεγάλες δυνάμεις μπορούν να επιβάλλουν κόστος, να διαμορφώνουν κανόνες και να επηρεάζουν κρίσιμες αποφάσεις. Δεν μπορούν όμως να καταργήσουν τη γεωγραφία, την αλληλεξάρτηση, τις αντιδράσεις των άλλων ή τα όρια των ίδιων τους των πόρων.</p>
+ <p class="statement">Το ερώτημα του 21ου αιώνα δεν είναι μόνο <em>ποιος είναι ισχυρότερος</em>. Είναι ποιος μπορεί να μετατρέπει την ισχύ του σε διαρκές αποτέλεσμα — χωρίς να υπονομεύει τις ίδιες τις προϋποθέσεις της.</p>
+</section>
+<section class="section reveal" id="geopolitical-quiz">
+ <div class="eyebrow">06 / The geopolitical challenge</div>
+ <h2>Πόσο καλά διαβάζεις τον κόσμο;</h2>
+ <p class="section-intro"></p>
+ <div class="interactive" id="quizApp">
+  <div class="smallcaps" id="quizMeta">QUESTION 01 / 09</div>
+  <div class="question" id="quizQuestion">Φόρτωση ερώτησης…</div>
+  <div class="choice-list" id="quizChoices"></div>
+  <div class="result" id="quizFeedback" aria-live="polite"></div>
+  <div style="display:flex;align-items:center;justify-content:space-between;gap:12px;margin-top:22px">
+   <div style="height:3px;background:rgba(178,205,225,.15);border-radius:8px;overflow:hidden;flex:1"><div id="quizProgress" style="height:100%;width:0;background:linear-gradient(90deg,var(--red),var(--gold));transition:width .35s"></div></div>
+   <span class="smallcaps" id="quizCount">0 / 9</span>
+  </div>
+  <button class="choice" id="quizNext" style="display:none;width:100%;margin-top:16px;text-align:center;font-weight:800">ΕΠΟΜΕΝΗ ΕΡΩΤΗΣΗ →</button>
+  <div id="quizFinal" style="display:none;margin-top:22px">
+   <div class="smallcaps">YOUR GEOPOLITICAL IQ</div>
+   <div class="metric" id="quizScore">0/9</div>
+   <h3 id="quizLevel">Η δική σου γεωπολιτική εικόνα</h3>
+   <p id="quizSummary" style="color:var(--muted);font-size:14px"></p>
+   <div id="shareCard" style="margin-top:22px;padding:22px;border-radius:17px;background:radial-gradient(circle at 100% 0,rgba(216,75,75,.22),transparent 40%),linear-gradient(145deg,#132d43,#071522);border:1px solid rgba(216,179,106,.45);color:#f2f5f7">
+    <div style="display:flex;justify-content:space-between;align-items:center;gap:10px"><strong style="font-size:12px;letter-spacing:.18em">iEPIKAIRA</strong><span style="font-size:9px;letter-spacing:.16em;color:#d8b36a">GEOPOLITICAL CHALLENGE</span></div>
+    <div style="margin-top:24px;font-size:10px;letter-spacing:.2em;color:#d8b36a">YOUR GEOPOLITICAL IQ</div>
+    <div id="cardScore" style="font-size:clamp(54px,13vw,78px);font-weight:850;letter-spacing:-.07em;line-height:1.05;margin-top:5px">0/9</div>
+    <div id="cardLevel" style="font-size:17px;font-weight:750;margin-top:8px">GLOBAL AFFAIRS EXPLORER</div>
+    <div style="height:1px;background:rgba(220,235,245,.2);margin:18px 0 13px"></div>
+    <div style="font-size:13px;font-weight:700">Δες και εσύ το Γεωπολιτικό σου IQ</div>
+    <a id="sharePageLink" href="#" style="display:block;margin-top:7px;color:#b9d5e2;font-size:10px;overflow-wrap:anywhere;text-decoration:underline;text-underline-offset:3px">Ο σύνδεσμος της σελίδας θα εμφανιστεί εδώ.</a>
+    <div style="font-size:9px;color:#93a9b8;margin-top:16px;letter-spacing:.12em">i-epikaira.blogspot.com · KNOWLEDGE IS A STRATEGIC ASSET</div>
+   </div>
+   <p style="font-size:10px;color:var(--dim);margin-top:10px">Η βαθμολογία είναι αποτέλεσμα αυτού του σύντομου κουίζ γνώσεων — όχι επιστημονικό ή ψυχομετρικό τεστ νοημοσύνης.</p>
+   <button class="choice" id="restartQuiz" style="text-align:center;width:100%;margin-top:14px">↻ ΞΑΝΑΠΑΙΞΕ</button>
+  </div>
+ </div>
+ <div class="next-section" id="nextSection" style="display:none">
+  <div class="eyebrow">07 / A day in your life</div>
+  <h3>Μία μέρα από τη ζωή σου</h3>
+  <p>Ακολούθησε το νήμα που ενώνει τη μέρα σου με τον κόσμο. Και μετά δοκίμασε να το κόψεις.</p>
+  <div class="arrow">ΣΥΝΕΧΙΣΕ ΤΗΝ ΕΞΕΡΕΥΝΗΣΗ ↓</div>
+ </div>
+ <div class="source" style="margin-top:18px"></div>
+</section>
+<section class="day" id="day">
+<div class="wrap"><div class="eyebrow">07 / A day in your life</div><h2>Μία μέρα από τη ζωή σου</h2><p class="section-intro">Ακολούθησε το νήμα που ενώνει τη μέρα σου με τον κόσμο. Και μετά δοκίμασε να το κόψεις.</p>
+<div class="dial" aria-hidden="true"><svg viewBox="0 0 200 70"><path d="M12 62A88 50 0 0 1 188 62" fill="none" stroke="#71879a" stroke-dasharray="3 5"/><g id="sun" style="transform:translate(13px,56px)"><circle id="sunDot" r="7" fill="#ffd27a"/></g></svg><b id="dayTime">07:00</b></div>
+<div class="thread" id="thread"><i class="fill" id="fill"></i><article class="moment" data-t="07:00"><div class="mcard"><span class="ico" aria-hidden="true">📱</span><time>07:00</time><h3>Χτυπά το ξυπνητήρι στο κινητό σου</h3><p>Μέσα του δουλεύουν μικροτσίπ. Τα πιο προηγμένα κατασκευάζονται κυρίως στην Ταϊβάν.</p><button type="button" class="cut" aria-expanded="false">✂️ Κι αν κοπεί το νήμα;</button><p class="after">Μια μακρά διακοπή εκεί θα μπορούσε να επιφέρει ελλείψεις και δυσλειτουργίες σε καίρια συστήματα που χρησιμοποιούν μικροτσιπ.</p></div></article><article class="moment" data-t="08:00"><div class="mcard"><span class="ico" aria-hidden="true">☕</span><time>08:00</time><h3>Ο πρώτος καφές</h3><p>Ταξίδεψε χιλιάδες χιλιόμετρα, κυρίως με πλοίο, για να φτάσει στο φλιτζάνι σου.</p><button type="button" class="cut" aria-expanded="false">✂️ Κι αν κοπεί το νήμα;</button><p class="after">Όταν ένα θαλάσσιο πέρασμα γίνεται επικίνδυνο, τα πλοία κάνουν κύκλους. Ο χρόνος και το κόστος φτάνουν ως το ράφι.</p></div></article><article class="moment" data-t="09:00"><div class="mcard"><span class="ico" aria-hidden="true">⛽</span><time>09:00</time><h3>Στάση στο βενζινάδικο</h3><p>Η τιμή στην αντλία επηρεάζεται από όσα γίνονται μακριά, όπως στο Στενό του Ορμούζ.</p><button type="button" class="cut" aria-expanded="false">✂️ Κι αν κοπεί το νήμα;</button><p class="after">Δεν είναι σενάριο: η κρίση του 2026 τάραξε την αγορά πετρελαίου. Όταν στενεύει η ροή, ακριβαίνουν τα καύσιμα και οι μεταφορές.</p></div></article><article class="moment" data-t="14:00"><div class="mcard"><span class="ico" aria-hidden="true">💳</span><time>14:00</time><h3>Πληρώνεις με την κάρτα</h3><p>Σε δευτερόλεπτα, η πληρωμή περνά από δίκτυα τραπεζών και εταιρειών.</p><button type="button" class="cut" aria-expanded="false">✂️ Κι αν κοπεί το νήμα;</button><p class="after">Όποιος ελέγχει κρίσιμους κόμβους μπορεί να σε αποκλείσει. Το 2022 οι ρωσικές κάρτες Visa και Mastercard έπαψαν να λειτουργούν στο εξωτερικό.</p></div></article><article class="moment" data-t="22:00"><div class="mcard"><span class="ico" aria-hidden="true">✉️</span><time>22:00</time><h3>Μήνυμα σε φίλο σε άλλη ήπειρο</h3><p>Κατά πάσα πιθανότητα θα περάσει από καλώδια στον βυθό της θάλασσας.</p><button type="button" class="cut" aria-expanded="false">✂️ Κι αν κοπεί το νήμα;</button><p class="after">Όταν κόβονται καλώδια, η κίνηση αλλάζει δρόμο και το διαδίκτυο καθυστερεί. Χωρίς εναλλακτικές, μια χώρα μπορεί σχεδόν να αποσυνδεθεί.</p></div></article></div>
+<div class="finale" id="finale"><svg viewBox="0 0 300 220" aria-hidden="true"><g fill="none" stroke="#d8b36a" stroke-width="1.5"><path class="spoke" pathLength="1" d="M150 112L150 22"/><path class="spoke" pathLength="1" d="M150 112L236 84"/><path class="spoke" pathLength="1" d="M150 112L203 184"/><path class="spoke" pathLength="1" d="M150 112L97 184"/><path class="spoke" pathLength="1" d="M150 112L64 84"/><path pathLength="1" d="M150 22L236 84L203 184L97 184L64 84Z" opacity=".35"/></g><circle cx="150" cy="22" r="18" fill="#0d2032" stroke="#d8b36a"/><text x="150" y="28" text-anchor="middle" font-size="17">📱</text><circle cx="236" cy="84" r="18" fill="#0d2032" stroke="#d8b36a"/><text x="236" y="90" text-anchor="middle" font-size="17">☕</text><circle cx="203" cy="184" r="18" fill="#0d2032" stroke="#d8b36a"/><text x="203" y="190" text-anchor="middle" font-size="17">⛽</text><circle cx="97" cy="184" r="18" fill="#0d2032" stroke="#d8b36a"/><text x="97" y="190" text-anchor="middle" font-size="17">💳</text><circle cx="64" cy="84" r="18" fill="#0d2032" stroke="#d8b36a"/><text x="64" y="90" text-anchor="middle" font-size="17">✉️</text><circle cx="150" cy="112" r="9" fill="#fff" class="you"/></svg>
+<p>Ο κόσμος που δεν βλέπεις<span>ήταν όλη μέρα στα χέρια σου.</span></p></div></div></section>
+</main>
+<div class="end-share" id="endShare">
+ <div class="smallcaps">SHARE YOUR RESULT</div>
+ <button class="choice" id="shareQuizEnd">↗ ΚΟΙΝΟΠΟΙΗΣΕ ΤΗΝ ΚΑΡΤΑ</button>
+ <div class="source" id="shareStatusEnd" aria-live="polite"></div>
+</div>
+<footer class="footer">
+ <div class="brand">i<b>EPI</b>KAIRA</div>
+ <p>THE HIDDEN ARCHITECTURE OF POWER · An interactive geopolitical explainer.</p>
+ <p class="disclaimer">Μεθοδολογική σημείωση: Το παρόν αποτελεί ερμηνευτικό πλαίσιο και όχι ενιαίο δείκτη κατάταξης κρατών, πρόβλεψη ή αξιολόγηση ηθικής υπεροχής. Τα αριθμητικά στοιχεία αποδίδονται στις αναφερόμενες πηγές και στις αντίστοιχες περιόδους τους. Οι γεωπολιτικές εκτιμήσεις είναι αναλυτικές συνθέσεις και όχι βεβαιότητες. Η επιλογή πηγών δεν εξαντλεί τη σχετική βιβλιογραφία.</p>
+ <p class="disclaimer">Πηγές: <a href="https://www.sipri.org/publications/2026/sipri-fact-sheets/trends-world-military-expenditure-2025" target="_blank" rel="noopener">SIPRI — Military Expenditure 2025</a> · <a href="https://unctad.org/publication/global-trade-update-december-2026" target="_blank" rel="noopener">UNCTAD — Global Trade Update, Dec 2026</a> · <a href="https://unctad.org/publication/review-maritime-transport-2026" target="_blank" rel="noopener">UNCTAD — Maritime Transport 2026</a> · <a href="https://www.iea.org/reports/world-energy-outlook-2026/executive-summary" target="_blank" rel="noopener">IEA — World Energy Outlook 2026</a> · <a href="https://www.iai.it/en/publications/c05/g20s-make-or-break-moment" target="_blank" rel="noopener">IAI — Three-Layered World, Dec 2026</a> · <a href="https://www.imf.org/en/Publications/WEO/issues/2026/10/13/world-economic-outlook-october-2026" target="_blank" rel="noopener">IMF — World Economic Outlook, Oct 2026</a>.</p>
+ <p class="smallcaps">© iEpikaira · Special interactive edition</p>
+</footer>
+<script>
+(()=>{
+ const canvas=document.getElementById('stars'),ctx=canvas.getContext('2d');let w=0,h=0,stars=[];
+ function resize(){const d=Math.min(window.devicePixelRatio||1,2);w=innerWidth;h=innerHeight;canvas.width=w*d;canvas.height=h*d;canvas.style.width=w+'px';canvas.style.height=h+'px';ctx.setTransform(d,0,0,d,0,0);stars=Array.from({length:Math.min(150,Math.floor(w*h/8500))},()=>({x:Math.random()*w,y:Math.random()*h,r:Math.random()*1.1+.2,a:Math.random()*.55+.12}))}
+ function draw(){ctx.clearRect(0,0,w,h);for(const p of stars){p.a+=Math.sin(Date.now()/1600+p.x)*.001;ctx.fillStyle=`rgba(190,220,235,${Math.max(.08,p.a)})`;ctx.beginPath();ctx.arc(p.x,p.y,p.r,0,Math.PI*2);ctx.fill()}requestAnimationFrame(draw)}
+ addEventListener('resize',resize,{passive:true});resize();draw();
+ const bar=document.getElementById('progressBar');addEventListener('scroll',()=>{const max=document.documentElement.scrollHeight-innerHeight;bar.style.width=(max>0?scrollY/max*100:0)+'%'},{passive:true});
+ const lens={
+ military:['MILITARY POWER','Η δυνατότητα επιβολής — και το κόστος της.','Οι στρατιωτικές δαπάνες μετρούν πόρους, όχι αυτομάτως αποτελεσματικότητα. Η γεωγραφία, η βιομηχανική βάση, η διοικητική ικανότητα, η εμπειρία, η εφοδιαστική και η πολιτική βούληση καθορίζουν τι μπορεί πράγματι να επιτευχθεί.','Το μεγαλύτερο οπλοστάσιο δεν εγγυάται το επιθυμητό πολιτικό αποτέλεσμα. Η αποτροπή, η άμυνα και η προβολή ισχύος είναι διαφορετικές αποστολές.'],
+ economy:['ECONOMIC POWER','Η αγορά είναι δύναμη — αλλά και αμοιβαία έκθεση.','Το μέγεθος της οικονομίας, το νόμισμα, η πρόσβαση σε κεφάλαια, οι εμπορικές σχέσεις και η βιομηχανική παραγωγή δημιουργούν επιρροή. Η αλληλεξάρτηση, όμως, σημαίνει ότι τα εργαλεία πίεσης μπορούν να προκαλέσουν κόστος και στον χρήστη τους.','Το εμπορικό πλεόνασμα, το έλλειμμα ή το ΑΕΠ δεν αποκαλύπτουν από μόνα τους ποιος έχει μεγαλύτερη στρατηγική αντοχή.'],
+ energy:['ENERGY POWER','Όποιος ελέγχει τη ροή δεν ελέγχει πάντα το αποτέλεσμα.','Παραγωγοί, καταναλωτές, αγωγοί, τερματικοί σταθμοί, διυλιστήρια, ηλεκτρικά δίκτυα και θαλάσσια περάσματα σχηματίζουν ένα αλληλένδετο σύστημα. Η διαφοροποίηση μειώνει κινδύνους, αλλά απαιτεί χρόνο, επενδύσεις και πολιτικές επιλογές.','Η ενεργειακή εξάρτηση μπορεί να δημιουργεί μόχλευση, αλλά δημιουργεί και αμοιβαία ευπάθεια.'],
+ technology:['TECHNOLOGICAL POWER','Η τεχνολογία μετατρέπει την καινοτομία σε στρατηγικό πλεονέκτημα.','Ημιαγωγοί, τεχνητή νοημοσύνη, υπολογιστική ισχύς, κρίσιμα ορυκτά, τηλεπικοινωνίες και πρότυπα καθορίζουν όλο και περισσότερο την παραγωγική και στρατιωτική ικανότητα. Κανένα κράτος δεν ελέγχει μόνο του ολόκληρη την αλυσίδα.','Η υπεροχή σε ένα τεχνολογικό επίπεδο μπορεί να συνυπάρχει με εξάρτηση σε άλλα.'],
+ diplomacy:['DIPLOMATIC POWER','Η επιρροή μετριέται στις αποφάσεις που μπορείς να διαμορφώσεις.','Συμμαχίες, διεθνείς οργανισμοί, διαμεσολάβηση, νομιμοποίηση, οικονομική βοήθεια και περιφερειακές σχέσεις παράγουν ισχύ. Οι εταίροι, ωστόσο, έχουν δικές τους προτεραιότητες και δεν λειτουργούν ως αυτόματοι πολλαπλασιαστές ισχύος.','Μια συμμαχία είναι σχέση διαπραγμάτευσης — όχι λευκή επιταγή.']
+ };
+ const showLens=k=>{const d=lens[k];document.getElementById('lensPanel').innerHTML=`<div class="eyebrow">${d[0]}</div><h3>${d[1]}</h3><p>${d[2]}</p><div class="insight">${d[3]}</div>`};
+ const tabs=document.querySelectorAll('.lens-btn');
+ tabs.forEach(btn=>btn.addEventListener('click',()=>{tabs.forEach(b=>b.setAttribute('aria-selected',b===btn));showLens(btn.dataset.lens)}));
+ showLens('military');
+})();
+</script>
+<style>
+.reveal{opacity:1;transform:none}
+.reveal>*{opacity:0;transform:translateY(24px);transition:opacity .8s ease,transform .8s cubic-bezier(.2,.7,.2,1)}
+.reveal>.in{opacity:1;transform:none}
+.reveal>.grid.in>*,.reveal>.split.in>*,.reveal>.timeline.in>*{animation:rise .7s both}
+.reveal>.in>.card:nth-child(2),.reveal>.in>.side:nth-child(2),.reveal>.in>.time-card:nth-child(2){animation-delay:.12s}
+.reveal>.in>.card:nth-child(3),.reveal>.in>.time-card:nth-child(3){animation-delay:.24s}
+.reveal>.in>.card:nth-child(4){animation-delay:.36s}
+@keyframes rise{from{opacity:0;transform:translateY(26px)}}
+.progress,.progress span{height:3px}
+.scroll-cue{cursor:pointer;gap:14px;color:#c2d0db}
+.scroll-cue:focus-visible{outline:2px solid var(--gold);outline-offset:6px}
+.mouse{width:22px;height:36px;border:1.5px solid var(--gold);border-radius:12px;position:relative;flex:none}
+.mouse:after{content:"";position:absolute;left:50%;top:7px;width:3px;height:7px;margin-left:-1.5px;border-radius:3px;background:var(--gold);animation:wheel 1.8s ease-in-out infinite}
+@keyframes wheel{0%{opacity:0;transform:translateY(-3px)}35%{opacity:1}100%{opacity:0;transform:translateY(13px)}}
+@media(prefers-reduced-motion:reduce){.reveal>*{opacity:1;transform:none}}
+</style>
+<script>
+(()=>{
+const $=id=>document.getElementById(id);
+const quiz=$('geopolitical-quiz');
+if(!quiz)return;
+quiz.previousElementSibling.querySelector('.eyebrow').textContent='05 / The uncomfortable conclusion';
+quiz.querySelector('.eyebrow').textContent='06 / The geopolitical challenge';
+quiz.querySelector('.section-intro').textContent='Εννέα ερωτήσεις για στρατηγική, διεθνείς θεσμούς, έννοιες ισχύος και δίκτυα. Απάντησε χωρίς να βιάζεσαι. Κάθε σωστή απάντηση προσθέτει έναν βαθμό.';
+const link=(u,t)=>`<a href="${u}" target="_blank" rel="noopener">${t}</a>`;
+quiz.querySelector(':scope>.source').innerHTML='Ενδεικτικές πηγές: '+[
+ link('https://www.kcl.ac.uk/news/comment-how-taiwan-came-to-dominate-the-global-chip-industry',"King\u2019s College London: μικροτσίπ"),
+ link('https://www.aljazeera.com/economy/2026/3/25/iran-says-non-hostile-ships-can-pass-safely-through-strait-of-hormuz','Al Jazeera: Ορμούζ'),
+ link('https://www.act.nato.int/activities/deterrence/','ΝΑΤΟ: αποτροπή'),
+ link('https://www.lawfaremedia.org/article/introducing-new-paper-weaponized-interdependence','Lawfare: δίκτυα και ισχύς')
+].join(' · ');
+const Q=[
+['Τι περιγράφει η «παγίδα του Θουκυδίδη»;',['Την κατάρρευση μιας δύναμης λόγω υπερβολικών στρατιωτικών δαπανών','Τον κίνδυνο πολέμου όταν μια ανερχόμενη δύναμη απειλεί την κυρίαρχη','Την εγκατάλειψη ενός μικρού κράτους από τους συμμάχους του σε κρίση','Τη διάλυση μιας συμμαχίας όταν εκλείψει ο κοινός της αντίπαλος'],1,'Τον όρο διέδωσε ο Graham Allison, κυρίως για τις σχέσεις ΗΠΑ\u2013Κίνας. Είναι αναλυτικό σχήμα, όχι νόμος της ιστορίας.'],
+['Πού παράγεται η μεγάλη πλειονότητα των πιο προηγμένων μικροτσίπ στον κόσμο;',['Στις ΗΠΑ','Στην Κίνα','Στην Ταϊβάν','Στη Νότια Κορέα'],2,'Η ταϊβανέζικη TSMC παράγει πάνω από το 90% των πιο προηγμένων. Γι\u2019 αυτό η ασφάλεια του νησιού αφορά όλη την παγκόσμια οικονομία.'],
+['Ποια συμφωνία ρυθμίζει τη διέλευση πολεμικών πλοίων από τον Βόσπορο και τα Δαρδανέλια;',['Η Σύμβαση του Μοντρέ (1936)','Η Συνθήκη της Λωζάνης (1923)','Η Συνθήκη των Παρισίων (1947)','Η Σύμβαση για το Δίκαιο της Θάλασσας (1982)'],0,'Δίνει ειδικές αρμοδιότητες στην Τουρκία, η οποία την επικαλέστηκε το 2022 λόγω του πολέμου στην Ουκρανία.'],
+['Ποιο ζεύγος κρατών δεν έχει επικυρώσει τη Σύμβαση του ΟΗΕ για το Δίκαιο της Θάλασσας (UNCLOS);',['Κίνα και Ρωσία','Ελλάδα και Κύπρος','Αίγυπτος και Ιταλία','ΗΠΑ και Τουρκία'],3,'Η Τουρκία διαφωνεί κυρίως με τις ρυθμίσεις για τα νησιά και τις θαλάσσιες ζώνες. Οι ΗΠΑ δεν την έχουν επικυρώσει, αν και αποδέχονται μεγάλο μέρος της ως εθιμικό δίκαιο.'],
+['Σε ποιο κράτος ανήκει το Καλίνινγκραντ, ο θύλακας ανάμεσα στην Πολωνία και τη Λιθουανία;',['Στη Ρωσία','Στη Λευκορωσία','Στη Λετονία','Στη Γερμανία'],0,'Το πρώην γερμανικό Κένιγκσμπεργκ πέρασε στη Σοβιετική Ένωση μετά τον Β΄ Παγκόσμιο Πόλεμο. Σήμερα είναι ρωσικό στρατηγικό προγεφύρωμα στη Βαλτική.'],
+['Τι πυροδότησε την κρίση στο Στενό του Ορμούζ το 2026;',['Ένας εμπορικός πόλεμος ΗΠΑ–Κίνας για το ιρανικό πετρέλαιο','Μια διαμάχη Ιράν–Ομάν για τα όρια των χωρικών υδάτων','Τα πλήγματα ΗΠΑ και Ισραήλ κατά του Ιράν τον Φεβρουάριο','Μια απόφαση του OPEC+ να περιορίσει δραστικά την παραγωγή'],2,'Μετά τα πλήγματα, το Ιράν στοχοποίησε τη ναυσιπλοΐα σε ένα πέρασμα ζωτικό για το παγκόσμιο πετρέλαιο.'],
+['Ποια κρίση του Ψυχρού Πολέμου έφερε τον κόσμο πιο κοντά σε πυρηνική σύγκρουση;',['Ο αποκλεισμός του Βερολίνου (1948)','Η κρίση του Σουέζ (1956)','Η εισβολή στην Τσεχοσλοβακία (1968)','Η κρίση των πυραύλων της Κούβας (1962)'],3,'Επί 13 ημέρες ΗΠΑ και ΕΣΣΔ βρέθηκαν αντιμέτωπες. Η λύση περιλάμβανε και τη διακριτική απόσυρση αμερικανικών πυραύλων από την Τουρκία.'],
+['Ένα κράτος ενισχύει την άμυνά του ώστε ο αντίπαλος να κρίνει ότι μια επίθεση θα του κοστίσει περισσότερο απ΄ όσα θα κερδίσει. Πώς λέγεται αυτή η στρατηγική;',['Κατευνασμός','Αποτροπή','Ανάσχεση','Προληπτικό πλήγμα'],1,'Η αποτροπή αλλάζει τον υπολογισμό κόστους και οφέλους του αντιπάλου. Χρειάζεται ικανότητα, αξιοπιστία και σαφή επικοινωνία.'],
+['Ποιος αποκτά συνήθως τη μεγαλύτερη μόχλευση σε ένα παγκόσμιο δίκτυο, όπως των διεθνών πληρωμών;',['Όποιος διαθέτει τον μεγαλύτερο στρατό και τον πιο σύγχρονο εξοπλισμό','Όποιος συνδέεται τελευταίος και αξιοποιεί την πείρα των υπόλοιπων','Όποιος ελέγχει τους κόμβους που οι άλλοι δύσκολα παρακάμπτουν','Όποιος έχει τη μεγαλύτερη έκταση και τους περισσότερους φυσικούς πόρους'],2,'«Οπλοποίηση της αλληλεξάρτησης» (Farrell και Newman): ο έλεγχος κεντρικών κόμβων επιτρέπει συλλογή πληροφοριών ή αποκλεισμό αντιπάλων, όπως των ιρανικών τραπεζών από το SWIFT.']
+];
+const LEVELS=[
+[3,'THE CURIOUS EXPLORER','Μόλις ξεκινάς την εξερεύνηση. Συνέχισε να ρωτάς, να διασταυρώνεις και να ανακαλύπτεις.'],
+[5,'THE GLOBAL OBSERVER','Αναγνωρίζεις αρκετούς βασικούς μηχανισμούς του διεθνούς συστήματος.'],
+[7,'THE STRATEGIC THINKER','Έχεις πολύ καλή εικόνα βασικών γεωπολιτικών δεδομένων.'],
+[9,'THE GEOPOLITICAL MIND','Άριστη επίδοση σε αυτό το σύντομο τεστ γνώσεων.']
+];
+const old=$('quizApp');old.replaceWith(old.cloneNode(true));
+const N=Q.length;let i=0,score=0,locked=false;
+const progress=n=>{$('quizCount').textContent=`${n} / ${N}`;$('quizProgress').style.width=`${n/N*100}%`};
+const view=done=>{['quizQuestion','quizChoices','quizFeedback'].forEach(id=>$(id).style.display=done?'none':'');$('quizFinal').style.display=done?'block':'none';$('quizNext').style.display='none'};
+function render(){
+ locked=false;view(false);progress(i);
+ $('quizMeta').textContent=`QUESTION 0${i+1} / 0${N}`;
+ $('quizQuestion').textContent=Q[i][0];
+ $('quizChoices').innerHTML='';$('quizFeedback').classList.remove('show');
+ Q[i][1].forEach((t,j)=>{const b=document.createElement('button');b.className='choice';b.textContent='ΑΒΓΔ'[j]+'. '+t;b.onclick=()=>answer(j);$('quizChoices').appendChild(b)});
+}
+function answer(j){
+ if(locked)return;locked=true;const [,,c,e]=Q[i];
+ [...$('quizChoices').children].forEach((b,k)=>{b.disabled=true;if(k===c)b.style.borderColor='#d8b36a';else if(k===j)b.style.borderColor='#d84b4b'});
+ if(j===c)score++;
+ $('quizFeedback').innerHTML=`<strong>${j===c?'ΣΩΣΤΗ ΑΠΑΝΤΗΣΗ.':'ΟΧΙ ΑΚΡΙΒΩΣ.'}</strong> ${e}`;
+ $('quizFeedback').classList.add('show');progress(i+1);
+ $('quizNext').textContent=i===N-1?'ΔΕΣ ΤΟ ΑΠΟΤΕΛΕΣΜΑ →':'ΕΠΟΜΕΝΗ ΕΡΩΤΗΣΗ →';
+ $('quizNext').style.display='block';
+ setTimeout(()=>$('quizNext').scrollIntoView({behavior:'smooth',block:'nearest'}),350);
+}
+const pageUrl=()=>document.querySelector('link[rel="canonical"]')?.href||location.href;
+function finish(){
+ view(true);$('quizMeta').textContent='CHALLENGE COMPLETED';
+ const [,level,text]=LEVELS.find(l=>score<=l[0]);
+ $('quizScore').textContent=`${score}/${N} · ${Math.round(score/N*100)}%`;
+ $('cardScore').textContent=`${score}/${N}`;
+ $('quizLevel').textContent=$('cardLevel').textContent=level;
+ $('quizSummary').textContent=text;
+ $('sharePageLink').href=$('sharePageLink').textContent=pageUrl();
+ $('quizFinal').scrollIntoView({behavior:'smooth',block:'start'});
+ setTimeout(()=>{
+  const ns=$('nextSection');
+  if(ns){ns.style.display='block';ns.scrollIntoView({behavior:'smooth',block:'center'})}
+ },7000);
+}
+$('quizNext').onclick=()=>{if(i<N-1){i++;render();$('quizApp').scrollIntoView({behavior:'smooth',block:'start'})}else finish()};
+$('restartQuiz').onclick=()=>{i=0;score=0;const ns=$('nextSection');if(ns)ns.style.display='none';render()};
+const doShare=async()=>{
+ const url=pageUrl(),text=`YOUR GEOPOLITICAL IQ: ${score}/${N}, ${$('quizLevel').textContent}. Δες και εσύ το Γεωπολιτικό σου IQ: ${url}`;
+ try{
+  if(navigator.share)await navigator.share({title:'Το δικό μου Geopolitical IQ στο iEpikaira',text,url});
+  else{await navigator.clipboard.writeText(text);$('shareStatusEnd').textContent='Το αποτέλεσμα και ο σύνδεσμος αντιγράφηκαν.'}
+ }catch(e){if(e.name!=='AbortError')$('shareStatusEnd').textContent='Αντέγραψε τον σύνδεσμο από την κάρτα.'}
+};
+$('shareQuizEnd').onclick=doShare;
+const ns=$('nextSection');if(ns)ns.onclick=()=>{const dayEl=document.getElementById('day');if(dayEl)dayEl.scrollIntoView({behavior:'smooth',block:'start'})};
+render();
+const cue=document.querySelector('.scroll-cue');
+cue.innerHTML='<span class="mouse"></span>ΚΑΝΕ SCROLL ΓΙΑ ΝΑ ΕΙΣΕΛΘΕΙΣ';
+cue.setAttribute('role','button');cue.tabIndex=0;
+const go=()=>document.querySelector('main>.section').scrollIntoView({behavior:'smooth'});
+cue.onclick=go;cue.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();go()}};
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{rootMargin:'0px 0px -8% 0px'});
+document.querySelectorAll('.reveal>*').forEach(el=>io.observe(el));
+const hero=document.querySelector('.hero'),inner=hero.firstElementChild;
+if(!matchMedia('(prefers-reduced-motion: reduce)').matches)addEventListener('scroll',()=>{
+ const t=Math.max(0,Math.min(1,1-hero.getBoundingClientRect().bottom/innerHeight));
+ inner.style.opacity=1-t;inner.style.transform=`translateY(${t*70}px)`;
+},{passive:true});
+})();
+</script>
+<style>
+#globe{width:92%;height:auto;aspect-ratio:1}
+#quizApp{scroll-margin-top:14px}
+.day{--sky:#2b2140;background-color:var(--sky);transition:background-color 1s;padding:72px 0 30px}
+.wrap{width:min(100% - 34px,var(--max));margin:auto}
+.dial{position:sticky;top:calc(8px + var(--safe-t));z-index:5;width:160px;margin:24px auto;padding:6px 10px 8px;border-radius:20px;background:rgba(6,16,27,.9);border:1px solid var(--line);text-align:center}
+.dial svg{display:block;width:100%;overflow:visible}#sun{transition:transform 1s}#sunDot{filter:drop-shadow(0 0 7px #ffd27a)}
+.dial b{display:block;margin-top:-18px;font-size:22px;font-variant-numeric:tabular-nums}
+.thread{position:relative;margin-top:30px}
+.thread:before,.fill{content:"";position:absolute;left:13px;top:0;bottom:0;width:2px;background:var(--line)}
+.fill{bottom:auto;height:0;background:linear-gradient(var(--red),var(--gold));box-shadow:0 0 14px 2px rgba(216,179,106,.6)}
+.fill:after{content:"";position:absolute;bottom:-6px;left:-5px;width:12px;height:12px;border-radius:50%;background:#fff;box-shadow:0 0 20px 8px rgba(255,214,140,.65)}
+.moment{position:relative;padding:0 0 52px 40px}
+.moment:before{content:"";box-sizing:border-box;position:absolute;z-index:2;left:6px;top:28px;width:16px;height:16px;border-radius:50%;background:var(--sky);border:2px solid var(--dim);transition:.4s}
+.moment.lit:before{background:var(--gold);border-color:var(--gold);box-shadow:0 0 0 7px rgba(216,179,106,.18),0 0 22px var(--gold)}
+.mcard{padding:22px 18px;border-radius:22px;background:rgba(6,16,30,.72);border:1px solid var(--line);opacity:.35;transform:translateY(24px);transition:.6s}
+.lit .mcard{opacity:1;transform:none}
+.ico{display:block;font-size:46px;line-height:1.1;margin-bottom:10px}
+.mcard time{color:var(--gold);font-weight:800;letter-spacing:.1em;font-size:13px}
+.mcard h3{margin-top:6px;font-size:21px}
+.cut{width:100%;min-height:50px;border-radius:14px;border:1px solid rgba(255,107,96,.6);background:rgba(216,75,75,.14);color:#fff;font-weight:700;cursor:pointer}
+.after{max-height:0;overflow:hidden;opacity:0;margin:0;color:#ffd3ce;transition:.5s}
+.broken .after{max-height:320px;opacity:1;margin-top:14px}
+.broken .mcard{border-color:var(--red2);box-shadow:0 0 34px rgba(216,75,75,.35);animation:jolt .45s}
+.moment.broken:before{background:var(--red2);border-color:var(--red2);box-shadow:0 0 24px 6px rgba(255,107,96,.6)}
+.moment.broken:after{content:"";position:absolute;z-index:2;left:4px;top:58px;width:20px;height:32px;background:var(--sky);border-block:3px solid var(--red2);transform:skewY(-20deg)}
+@keyframes jolt{25%{translate:-7px}60%{translate:5px}}
+.finale{min-height:90svh;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center}
+.finale svg{width:min(100%,560px);overflow:visible}
+.finale path{stroke-dasharray:1;stroke-dashoffset:1;transition:stroke-dashoffset 1.8s}
+.finale.show path{stroke-dashoffset:0}
+.finale .spoke.broken{stroke:#ff6b60;stroke-dasharray:.06 .05}
+.you{filter:drop-shadow(0 0 12px #ffd27a)}
+.finale p{font-size:clamp(28px,6vw,64px);font-weight:850;line-height:1.1;letter-spacing:-.04em;opacity:0;transform:translateY(20px);transition:1.2s 1s}
+.finale p span{display:block;color:var(--gold)}
+.finale.show p{opacity:1;transform:none}
+@media(min-width:850px){
+.day{padding-top:130px}.dial{width:240px}
+.thread:before,.fill{left:calc(50% - 1px)}
+.moment{width:50%;padding:0 60px 70px 0}
+.moment:nth-of-type(even){margin-left:50%;padding:0 0 70px 60px}
+.moment:before{left:auto;right:-8px}.moment:nth-of-type(even):before{left:-8px;right:auto}
+.moment.broken:after{left:auto;right:-10px}.moment.broken:nth-of-type(even):after{left:-10px;right:auto}
+.mcard{padding:32px}.ico{font-size:62px}.mcard h3{font-size:26px}}
+</style>
+<script>
+(()=>{
+const $=id=>document.getElementById(id),calm=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const day=$('day'),ms=[...day.querySelectorAll('.moment')],spokes=day.querySelectorAll('.spoke'),SKY=['#2b2140','#143a52','#165066','#40263a','#060c1b'];
+let last=-1;
+function upd(){
+ const line=innerHeight*.72,top=$('thread').getBoundingClientRect();
+ $('fill').style.height=Math.max(0,Math.min(top.height,line-top.top))+'px';
+ let n=0;ms.forEach(m=>{const lit=m.getBoundingClientRect().top+30<line;m.classList.toggle('lit',lit);if(lit)n++});
+ const k=Math.max(0,n-1);if(k===last)return;last=k;
+ const t=ms[k].dataset.t,a=Math.PI*(parseInt(t,10)-7)/15;
+ $('dayTime').textContent=t;day.style.setProperty('--sky',SKY[k]);
+ $('sun').style.transform=`translate(${100-88*Math.cos(a)}px,${62-50*Math.sin(a)}px)`;
+ $('sunDot').style.fill=k===4?'#dfe8ff':'#ffd27a';
+}
+addEventListener('scroll',upd,{passive:true});addEventListener('resize',upd,{passive:true});upd();
+ms.forEach((m,i)=>{const b=m.querySelector('.cut');b.onclick=()=>{const x=m.classList.toggle('broken');b.textContent=x?'🪡 Δέσε ξανά το νήμα':'✂️ Κι αν κοπεί το νήμα;';b.setAttribute('aria-expanded',x);spokes[i].classList.toggle('broken',x)}});
+new IntersectionObserver(e=>{if(e[e.length-1].isIntersecting)$('finale').classList.add('show')},{threshold:.35}).observe($('finale'));
+const c=$('globe'),g=c.getContext('2d'),v=(la,lo)=>{la*=Math.PI/180;lo*=Math.PI/180;return[Math.cos(la)*Math.sin(lo),Math.sin(la),Math.cos(la)*Math.cos(lo)]};
+const dots=Array.from({length:650},(_,i)=>{const y=1-2*(i+.5)/650,r=Math.sqrt(1-y*y),a=i*2.39996;return[r*Math.cos(a),y,r*Math.sin(a)]});
+const C=[[38,23],[26,56],[1,104],[25,121],[39,-77],[52,4],[40,116],[56,38]];
+const arcs=[[0,1],[1,2],[2,3],[3,4],[4,5],[5,0],[6,7],[6,1]].map(([a,b])=>{const p=v(...C[a]),q=v(...C[b]);return Array.from({length:41},(_,i)=>{const t=i/40,m=p.map((x,k)=>x*(1-t)+q[k]*t),s=(1+.2*Math.sin(Math.PI*t))/Math.hypot(...m);return m.map(x=>x*s)})});
+let seen=true;new IntersectionObserver(e=>seen=e[e.length-1].isIntersecting).observe(c);
+function draw(t){
+ requestAnimationFrame(draw);if(!seen)return;
+ const s=c.clientWidth,d=Math.min(devicePixelRatio||1,2),W=Math.round(s*d);if(!W)return;if(c.width!==W)c.width=c.height=W;
+ g.setTransform(d,0,0,d,0,0);g.clearRect(0,0,s,s);
+ const R=s*.41,rot=-.8+(calm?0:t*.00012),co=Math.cos(rot),si=Math.sin(rot),P=([x,y,z])=>{const X=x*co+z*si,Z=z*co-x*si;return[s/2+X*R,s/2-(y*.93-Z*.37)*R,y*.37+Z*.93]};
+ const gr=g.createRadialGradient(s*.38,s*.34,0,s/2,s/2,R);gr.addColorStop(0,'#2b6780');gr.addColorStop(.65,'#0c2a40');gr.addColorStop(1,'#061421');
+ g.fillStyle=gr;g.shadowColor='rgba(90,200,230,.55)';g.shadowBlur=40;g.beginPath();g.arc(s/2,s/2,R,0,7);g.fill();g.shadowBlur=0;
+ for(const p of dots){const[x,y,z]=P(p);if(z>0){g.fillStyle=`rgba(170,225,240,${.12+z*.55})`;g.fillRect(x,y,1.6,1.6)}}
+ arcs.forEach((a,k)=>{const q=a.map(P),head=calm?20:Math.floor(t*.022+k*9)%41;
+  g.lineWidth=1;g.strokeStyle='rgba(216,179,106,.55)';g.beginPath();q.forEach(([x,y,z],i)=>z>-.1&&i&&q[i-1][2]>-.1?g.lineTo(x,y):g.moveTo(x,y));g.stroke();
+  const[x,y,z]=q[head];if(z>0){g.fillStyle='#ff6b60';g.shadowColor='#ff6b60';g.shadowBlur=12;g.beginPath();g.arc(x,y,3,0,7);g.fill();g.shadowBlur=0}});
+}
+requestAnimationFrame(draw);
+})();
+</script>
+</body>
+</html>
